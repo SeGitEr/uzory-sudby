@@ -60,3 +60,5 @@ html[data-design=evening]{--paper:#1b242c;--ink:#f0e8db;--muted:#bdc2c2;--accent
 .portrait-caption .life-dates{font:16px/1.5 var(--serif);letter-spacing:.25px;color:var(--green);margin-top:3px}
 
 .quote-mark.quote-mark-closing{display:inline-block;height:0;line-height:0;vertical-align:-.28em;margin-left:5px;white-space:nowrap;font-style:normal}
+
+.slide{overflow-x:auto}.crop{overflow:hidden;width:100%;position:relative;aspect-ratio:72/112.5}.crop img{display:block;position:relative;width:277.777778%;max-width:none;height:auto;pointer-events:none}.slide.big .crop{width:175%}.facsimile .tools{position:sticky;top:57px;z-index:1;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;background:var(--paper);font:15px system-ui;padding:8px 0}.facsimile button{color:var(--ink);background:transparent;border:1px solid var(--accent);border-radius:6px;min-height:42px;min-width:42px;padding:4px 9px}.folio{min-width:50px;text-align:center}.facsimile button:disabled{opacity:.4;cursor:default}.reader-text summary{cursor:pointer;margin:24px 0;font:16px system-ui;color:var(--accent)}@media(max-width:550px){.facsimile{margin-inline:-15px}}
