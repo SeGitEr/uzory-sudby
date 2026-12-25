@@ -29,7 +29,7 @@ jobs:
           node --check app.js
           node --check works.js
           mkdir _site
-          cp index.html style.css app.js works.js cover.jpg portrait-1.webp portrait-2.webp _site/
+          cp paper.webp index.html style.css app.js works.js cover.jpg portrait-1.webp portrait-2.webp _site/
           cp -r fonts _site/
       - uses: actions/upload-pages-artifact@v3
         with:

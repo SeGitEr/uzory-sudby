@@ -23,10 +23,8 @@ function render(){
 }
 function openWork(w){
  catalog.hidden=true;reader.hidden=false;
- document.getElementById('reading-pages').textContent='«Узоры судьбы» · с. '+spanPages(w);
- document.getElementById('reader-type').textContent=w.type.toLocaleUpperCase('ru');
- document.getElementById('reader-title').textContent=w.title;
- reader.querySelector('.reader-author').textContent=credit(w);
+ document.getElementById('work-name').textContent='«'+w.title+'»';
+ reader.querySelector('.reader-author').textContent=w.translation?credit(w):'Нина Михеева';
  const body=document.getElementById('reader-text');
  body.replaceChildren();
  const transcript=el('div',w.type==='Проза'?'transcript prose':w.type==='Сказка'?'transcript tale':'transcript verse');
