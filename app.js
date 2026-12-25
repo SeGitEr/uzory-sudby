@@ -4,9 +4,11 @@ let filter='Все',limit=9,toastTimer;
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 const credit=w=>w.translation?'Перевод Нины Владимировны Михеевой':'Михеева Нина Владимировна';
 const spanPages=w=>w.end>w.page?w.page+'–'+w.end:w.page;
+const normalize=s=>s.toLocaleLowerCase('ru').replaceAll('ё','е').replace(/[^а-яa-z0-9]+/g,' ').trim();
+const searchable=new Map(WORKS.map(w=>[w,normalize(w.title+' '+w.text)]));
 function render(){
- const term=search.value.trim().toLocaleLowerCase('ru');
- const found=WORKS.filter(w=>w.type!=='Переводы'&&(filter==='Все'||w.type===filter)&&w.title.toLocaleLowerCase('ru').includes(term));
+ const term=normalize(search.value);
+ const found=WORKS.filter(w=>w.type!=='Переводы'&&(filter==='Все'||w.type===filter)&&searchable.get(w).includes(term));
  info.textContent=found.length? 'Доступно для чтения · '+found.length:'По вашему запросу произведения не найдены.';
  grid.replaceChildren();
  found.slice(0,limit).forEach(w=>{
@@ -15,7 +17,7 @@ function render(){
   {const b=el('button','read-btn','Читать произведение');b.type='button';b.addEventListener('click',()=>openWork(w));card.append(b)}
   grid.append(card);
  });
- if(!found.length)grid.append(el('div','empty','Попробуйте другое название или раздел.'));
+ if(!found.length)grid.append(el('div','empty','Попробуйте другую строку, название или раздел.'));
  more.hidden=found.length<=limit;
 }
 function openWork(w){
@@ -24,7 +26,7 @@ function openWork(w){
  reader.querySelector('.reader-author').textContent=credit(w);
  const body=document.getElementById('reader-text');
  body.replaceChildren();
- if(w.text) body.append(el('div','transcript',w.text));
+ if(w.text) body.append(el('div',w.type==='Проза'?'transcript prose':'transcript',w.text));
  const viewer=el('section','facsimile'), toolbar=el('div','tools'), slide=el('div','slide'), crop=el('div','crop'), pic=new Image();
  const label=el('span','folio'),prev=el('button','','←'),next=el('button','','→'),zoom=el('button','','Увеличить');
  label.setAttribute('aria-live','polite');
@@ -33,7 +35,7 @@ function openWork(w){
  toolbar.append(prev,label,next,zoom);
  crop.append(pic); slide.append(crop); viewer.append(toolbar,slide);
  if(w.text){
-   const original=el('details',''); original.append(el('summary','','Открыть страницу книги'),viewer);body.append(original);
+   const original=el('details',''); original.append(el('summary','','Оригинал из книги'),viewer);body.prepend(original);
  }else body.append(viewer);
  let page=w.page;
  function display(){
