@@ -89,3 +89,36 @@ html[data-design=evening]{--paper:#1b242c;--ink:#f0e8db;--muted:#bdc2c2;--accent
 .book-reader .facsimile .tools{position:static;background:var(--card)}
 .reading-end{margin-top:25px;display:flex;justify-content:center}
 @media(max-width:480px){.reading-nav{padding:12px;gap:8px}.reading-link{padding:8px 10px;font-size:13px}.book-reader .reader-body{padding:26px 17px}.book-reader .transcript{font-size:18px;line-height:1.65}.book-reader .transcript.prose{font-size:18px}.reading-heading{padding-bottom:22px}.book-reader .reader-text{margin:26px auto 32px}}
+
+@font-face {
+  font-family: "Caveat";
+  src: url("fonts/Caveat.ttf") format("truetype");
+  font-weight: 400 700;
+  font-display: swap;
+}
+.book-reader .reader-text {
+  --ruling: clamp(35px, 4vw, 44px);
+  --margin-line: clamp(12px, 3vw, 32px);
+  background-color: #faf4e5;
+  background-image: linear-gradient(to right, transparent var(--margin-line), #cb9291 var(--margin-line), #cb9291 calc(var(--margin-line) + 1px), transparent calc(var(--margin-line) + 1px)),
+    repeating-linear-gradient(to bottom, transparent 0, transparent calc(var(--ruling) - 1px), #bdcbd3 calc(var(--ruling) - 1px), #bdcbd3 var(--ruling));
+  background-position: 0 0, 0 -.28em;
+  color: #23395a;
+  border-radius: 2px;
+  padding: var(--ruling) clamp(10px, 3vw, 34px) var(--ruling) calc(var(--margin-line) + 12px);
+}
+.book-reader .reader-text .transcript {
+  font: 500 clamp(25px, 3.2vw, 33px)/var(--ruling) "Caveat", cursive;
+  color: inherit;
+  width: 100%;
+  max-width: 100%;
+}
+.book-reader .reader-text .transcript p {
+  margin: 0 0 var(--ruling);
+}
+.book-reader .reader-text .transcript p:last-child { margin-bottom: 0; }
+.book-reader .reader-text .speaker, .book-reader .reader-text .reading-note { color: #394968; }
+.book-reader .reader-text .reading-note { line-height: var(--ruling); }
+@media (max-width: 550px) {
+  .book-reader .reader-text { margin-inline: -12px; }
+}

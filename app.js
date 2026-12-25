@@ -1,7 +1,7 @@
 'use strict';
 const grid=document.getElementById('works'), search=document.getElementById('search'), info=document.getElementById('results-info'), more=document.getElementById('more'),reader=document.getElementById('reader');
 let filter='Все',limit=9,toastTimer;
-const catalog=document.getElementById('catalog-view'),toggleOriginal=document.getElementById('toggle-original');
+const catalog=document.getElementById('catalog-view');
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 const credit=w=>w.translation?'Перевод Нины Владимировны Михеевой':'Михеева Нина Владимировна';
 const spanPages=w=>w.end>w.page?w.page+'–'+w.end:w.page;
@@ -24,9 +24,6 @@ function render(){
 function openWork(w){
  catalog.hidden=true;reader.hidden=false;
  document.getElementById('reading-pages').textContent='«Узоры судьбы» · с. '+spanPages(w);
- toggleOriginal.hidden=!w.text;
- toggleOriginal.textContent='Страницы книги';
- toggleOriginal.setAttribute('aria-pressed','false');
  document.getElementById('reader-type').textContent=w.type.toLocaleUpperCase('ru');
  document.getElementById('reader-title').textContent=w.title;
  reader.querySelector('.reader-author').textContent=credit(w);
@@ -41,41 +38,6 @@ function openWork(w){
    }
    body.append(transcript);
  }
- const viewer=el('section','facsimile'), toolbar=el('div','tools'), slide=el('div','slide'), crop=el('div','crop'), pic=new Image();
- const label=el('span','folio'),prev=el('button','','←'),next=el('button','','→'),zoom=el('button','','Увеличить');
- label.setAttribute('aria-live','polite');
- prev.setAttribute('aria-label','Предыдущая страница');
- next.setAttribute('aria-label','Следующая страница');
- toolbar.append(prev,label,next,zoom);
- crop.append(pic); slide.append(crop); viewer.append(toolbar,slide);
- viewer.hidden=!!w.text;body.append(viewer);
- toggleOriginal.onclick=()=>{
-   const original=viewer.hidden;
-   viewer.hidden=!original;transcript.hidden=original;
-   toggleOriginal.textContent=original?'Вернуться к тексту':'Страницы книги';
-   toggleOriginal.setAttribute('aria-pressed',String(original));
-   document.getElementById('reader-title').scrollIntoView({block:'start'});
- };
- let page=w.page;
- function display(){
-   const base=page-page%2;
-   const fold=[66,72,71,73,80,69,71,74,73,87,76,77,80,75,81,84,85,81,85,86,82,82,82,85,96,100,98,95,88,88,91,86,88,88,90,88,85,84,83,86,86,88,87,90,90,89,90,94,93,94,94,94,91,89,88,86,88,92,97,92,92,92,91,89][(base-4)/2];
-   pic.alt=w.title+' · с. '+page+' · '+credit(w);
-   pic.src='pages/'+base+'.jpg';
-   pic.draggable=false;
-   pic.style.left=(-(fold-(page%2?3:69))/72*100)+'%';
-   label.textContent='С. '+page;
-   prev.disabled=page===w.page; next.disabled=page===w.end;
-   prev.hidden=next.hidden=w.page===w.end;
-   slide.scrollLeft=0;
- }
- function move(d){
-   page+=d;display();
-   toolbar.scrollIntoView({block:'start'});
- }
- prev.onclick=()=>move(-1); next.onclick=()=>move(1);
- zoom.onclick=()=>{const big=slide.classList.toggle('big');zoom.textContent=big?'Уменьшить':'Увеличить';slide.scrollLeft=(slide.scrollWidth-slide.clientWidth)/2};
- display();
  document.getElementById('reader-source').textContent='Михеева Н. В. «Узоры судьбы». Калининград: «Страж Балтики», 2018. С. '+spanPages(w)+'.';
  reader.scrollIntoView({block:'start'});document.getElementById('reader-title').focus({preventScroll:true});
 }
