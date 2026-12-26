@@ -106,9 +106,6 @@ html[data-design=evening]{--paper:#1b242c;--ink:#f0e8db;--muted:#bdc2c2;--accent
   --paper: #f5e5bb;
   color: var(--ink);
   background-color: var(--paper);
-  background-image: linear-gradient(90deg, #ae71362e, transparent 6%, transparent 94%, #ae71362e), url("paper.webp");
-  background-size: auto, 700px 760px;
-  box-shadow: inset 0 0 17px #b88e513d;
 }
 .book-reader .reading-heading h2 { color: #38291a; }
 .book-reader .reader-text { color: var(--ink); }
